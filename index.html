@@ -1138,7 +1138,7 @@ h('button', { className: 'danger', text: 'Завершить', onclick: endCurre
             function verifyRoomExists(codeToCheck) {
       return new Promise(function(resolve) {
         if (typeof mqtt === 'undefined') { resolve(false); return; }
-        var tempClient = mqtt.connect('wss://' + new Array('broker', 'hivemq', 'com:8884/mqtt').join('.')
+        var tempClient = mqtt.connect('wss://' + new Array('broker', 'hivemq', 'com:8884/mqtt').join('.'), {
           clientId: 'relay_chk_' + Math.random().toString(16).slice(2, 8),
           clean: true
         });
