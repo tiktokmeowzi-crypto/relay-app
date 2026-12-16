@@ -1353,7 +1353,7 @@ h('button', { className: 'danger', text: 'Завершить', onclick: endCurre
         connText.textContent = 'Ошибка загрузки MQTT';
         return;
       }
-      mqttClient = mqtt.connect('wss://' + new Array('broker', 'hivemq', 'com:8884/mqtt').join('.')
+      mqttClient = mqtt.connect('wss://' + new Array('broker', 'hivemq', 'com:8884/mqtt').join('.'), {
         clientId: 'relay_' + myId + '_' + Math.random().toString(16).slice(2, 8),
         clean: true,
         reconnectPeriod: 2500
