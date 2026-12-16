@@ -1236,8 +1236,28 @@ h('button', { className: 'danger', text: 'Завершить', onclick: endCurre
     function initPeer() {
       if (typeof Peer === 'undefined') return;
       var peerId = ('relay-' + roomCode + '-' + myId).replace(/[^a-zA-Z0-9_-]/g, '_');
-      peer = new Peer(peerId, {
-        config: { iceServers: new Array({ urls: 'stun:https://google.com' }, { urls: 'stun:https://google.com' }) }
+            peer = new Peer(peerId, {
+        config: {
+          iceServers: [
+                        { urls: 'stun:' + new Array('stun', 'l', 'google', 'com:19302').join('.') },
+            { urls: 'stun:' + new Array('stun1', 'l', 'google', 'com:19302').join('.') },
+            {
+              urls: 'turn:openrelay.metered.ca:80',
+              username: 'openrelayproject',
+              credential: 'openrelayproject'
+            },
+            {
+              urls: 'turn:openrelay.metered.ca:443',
+              username: 'openrelayproject',
+              credential: 'openrelayproject'
+            },
+            {
+              urls: 'turn:openrelay.metered.ca:443?transport=tcp',
+              username: 'openrelayproject',
+              credential: 'openrelayproject'
+            }
+          ]
+        }
       });
 
       peer.on('connection', function(conn) {
